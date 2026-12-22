@@ -146,6 +146,7 @@ addEventListener('resize',resize);resize();requestAnimationFrame(frame);
 #term[hidden],#fx[hidden],#back[hidden]{display:none}
 #term{width:min(720px,96vw);height:min(680px,92dvh)}
 #hero{text-align:center}
+#hero .tip{color:#86efac}#hero .tip b{color:#22d3ee}
 #hero .mq{overflow:hidden;white-space:nowrap;font-weight:700;letter-spacing:.08em;text-shadow:0 0 8px #22c55e}
 .mq span{display:inline-block;padding-left:100%;animation:mq 12s linear infinite}
 @keyframes mq{to{transform:translateX(-100%)}}
@@ -351,7 +352,7 @@ let vw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==vw&&!fx.hidden)
 back.onclick=stop;
 term.onclick=()=>{if(!String(getSelection()))input.focus()};
 const hero=document.createElement('div');hero.id='hero';
-hero.innerHTML='<div class="mq"><span>▓▓▓ WELCOME TO THE MATRIX ▓▓▓</span></div><div>Data Scientist · Cloud · Refugee Tech Advocate</div><div class="hw"><i class="nail"></i><div class="hang"><svg viewBox="0 0 100 56" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V56"/></svg><canvas id="face" role="img" aria-label="ASCII portrait of Taban"></canvas></div></div>';
+hero.innerHTML='<div class="mq"><span>▓▓▓ WELCOME TO THE MATRIX ▓▓▓</span></div><div>Data Scientist · Cloud · Refugee Tech Advocate</div><div class="hw"><i class="nail"></i><div class="hang"><svg viewBox="0 0 100 56" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V56"/></svg><canvas id="face" role="img" aria-label="ASCII portrait of Taban"></canvas></div></div><div class="tip">Type <b>help</b> to see available commands.</div>';
 out.append(hero);(()=>{const rows=`                                                                                                              
                                                                                                               
                                                                                                               
@@ -428,7 +429,6 @@ xa&8&%axa#&#%&#%8&#%%%&%&&&&&8&&&888&%#%##aa**#ox%&++***o*+a8B8%a*==+ao+========
 #*+o&%#%88&%##&888&&&&&88&&&&8&&&&&&&8888%%%%&#%&&&8&##%&%%%%%&%%%&&&&&&&&%&&&&&8888&8%+x88a*aB%*8#oB@o+a*x&@8`.split('\n'),C=" .:-=+*oxa#%&8B@",n=C.length-1,cv=$('face'),x=cv.getContext('2d');
 cv.width=rows[0].length*6;cv.height=rows.length*10;x.font='bold 10px Menlo,Consolas,"DejaVu Sans Mono",monospace';x.textBaseline='top';
 rows.forEach((r,y)=>[...r].forEach((c,i)=>{if(c===' ')return;const v=C.indexOf(c)/n;x.fillStyle=`rgb(${190*v**2.2|0},${25+230*v**1.25|0},${200*v**2.2|0})`;x.fillText(c,i*6,y*10)}))})();
-print("Type help to see available commands.",'c');
 (()=>{
   const hang=document.querySelector('.hang'),path=hang.querySelector('path');
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
